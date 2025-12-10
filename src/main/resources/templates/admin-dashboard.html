@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - HS Battery</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+    <style>
+        body {
+            background: #f4f6f9;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .dashboard-header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .card-custom {
+            border-radius: 15px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.15);
+            border: none;
+        }
+
+        .btn-approve {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-reject {
+            background: #c0392b;
+            color: white;
+        }
+
+        .btn-add-emp {
+            background: #2980b9;
+            color: white;
+        }
+    </style>
+</head>
+
+<body class="container mt-4">
+
+<div class="dashboard-header text-center mb-4">
+    <h2>Admin Dashboard</h2>
+    <p>HS Battery Pvt. LTD</p>
+</div>
+
+<div class="d-flex justify-content-between mb-3">
+    <a href="/admin/add-employee" class="btn btn-add-emp">➕ Add Employee</a>
+    <a href="/admin/logout" class="btn btn-dark">Logout</a>
+</div>
+
+<div class="card card-custom p-4 mt-3">
+    <h4 class="mb-3">Pending Leave Requests</h4>
+
+    <table class="table table-hover">
+        <thead class="table-dark">
+        <tr>
+            <th>Employee</th>
+            <th>Type</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="leave : ${leaves}">
+            <td th:text="${leave.employee.name}"></td>
+            <td th:text="${leave.leaveType}"></td>
+            <td th:text="${leave.startDate}"></td>
+            <td th:text="${leave.endDate}"></td>
+            <td th:text="${leave.reason}"></td>
+
+            <td>
+                <!-- Status Badge -->
+                <span th:if="${leave.status == 'PENDING'}" class="badge bg-warning text-dark">PENDING</span>
+                <span th:if="${leave.status == 'APPROVED'}" class="badge bg-success">APPROVED</span>
+                <span th:if="${leave.status == 'REJECTED'}" class="badge bg-danger">REJECTED</span>
+            </td>
+
+            <td>
+                <!-- ⭐ Show buttons only if PENDING -->
+                <div th:if="${leave.status == 'PENDING'}">
+                    <a th:href="@{/admin/approve/{id}(id=${leave.id})}"
+                       class="btn btn-approve btn-sm mb-1">Approve ✔️</a>
+
+                    <a th:href="@{/admin/reject/{id}(id=${leave.id})}"
+                       class="btn btn-reject btn-sm">Reject ❌</a>
+                </div>
+
+                <!-- ⭐ If approved -->
+                <div th:if="${leave.status == 'APPROVED'}">
+                    <span class="badge bg-success p-2">APPROVED ✔️</span>
+                </div>
+
+                <!-- ⭐ If rejected -->
+                <div th:if="${leave.status == 'REJECTED'}">
+                    <span class="badge bg-danger p-2">REJECTED ❌</span>
+                </div>
+            </td>
+
+        </tr>
+        </tbody>
+
+    </table>
+</div>
+
+</body>
+</html>
